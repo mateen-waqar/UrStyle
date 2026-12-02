@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Box, Bookmark, ArrowUpRight } from "lucide-react";
+import { Sparkles, Box, Bookmark, ArrowUpRight, Shirt } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface OutfitCardProps {
@@ -55,12 +55,12 @@ export function OutfitCard({
   return (
     <div
       className={cn(
-        "group relative flex flex-col rounded-xl border border-border/80 bg-card p-5 sm:p-6 shadow-subtle hover:shadow-card hover:border-charcoal/30 transition-all duration-300",
+        "group relative flex flex-col rounded-2xl border border-border/80 bg-card overflow-hidden shadow-subtle hover:shadow-card hover:border-charcoal/30 transition-all duration-300",
         className
       )}
     >
       {/* Top Header */}
-      <div className="flex items-start justify-between gap-4 pb-4 border-b border-border/50">
+      <div className="p-5 border-b border-border/50 flex items-start justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-mono tracking-widest uppercase text-muted-foreground">
@@ -79,62 +79,89 @@ export function OutfitCard({
         {/* Harmony Score Badge */}
         <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-beige-100 border border-beige-300 text-charcoal shrink-0 shadow-subtle">
           <Sparkles className="h-3 w-3 text-beige-600" />
-          <span className="text-xs font-mono font-semibold">
-            {scorePct}%
-          </span>
+          <span className="text-xs font-mono font-semibold">{scorePct}%</span>
         </div>
       </div>
 
-      {/* Garments Visual Stack */}
-      <div className="py-4 space-y-3 flex-1">
-        <span className="text-[10px] font-mono uppercase tracking-luxury text-muted-foreground/80 block">
-          Garment Architecture ({items.length} pieces)
-        </span>
-        <div className="flex flex-wrap gap-1.5">
-          {items.map((item, idx) => (
+      {/* Visual Garment Collage Stage (Essembl Style) */}
+      <div className="px-5 pt-4">
+        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+          {items.slice(0, 4).map((item, idx) => (
             <div
               key={idx}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-atelier-100/90 border border-border/70 text-xs text-charcoal font-medium transition-colors hover:border-border hover:bg-atelier-200/80"
+              className="group/item relative aspect-[4/5] rounded-xl bg-atelier-100/70 border border-border/70 overflow-hidden flex flex-col items-center justify-center shadow-subtle hover:border-charcoal/30 transition-all"
             >
-              {item.colorPrimary && (
-                <span
-                  className="h-2 w-2 rounded-full border border-border/60 shrink-0"
-                  style={{ backgroundColor: item.colorPrimary }}
+              {item.imageUrl ? (
+                <img
+                  src={item.imageUrl}
+                  alt={item.name}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover/item:scale-105"
                 />
+              ) : (
+                <div
+                  className="h-9 w-9 rounded-xl flex items-center justify-center shadow-subtle border border-border/60"
+                  style={{ backgroundColor: item.colorPrimary || "#292624" }}
+                >
+                  <Shirt className="h-4 w-4 text-white/90" />
+                </div>
               )}
-              <span className="text-muted-foreground text-[10px] font-mono">
-                {item.slot.replace("INNER_", "").replace("OUTER_", "")}:
-              </span>
-              <span className="truncate max-w-[120px]">{item.name}</span>
+
+              <div className="absolute bottom-1 inset-x-1">
+                <span className="text-[8px] font-mono uppercase px-1 py-0.5 rounded bg-card/95 border border-border/60 text-muted-foreground truncate block text-center backdrop-blur-xs">
+                  {item.slot.replace("INNER_", "").replace("OUTER_", "")}
+                </span>
+              </div>
             </div>
           ))}
         </div>
-
-        {stylingTip && (
-          <div className="mt-3 p-3 rounded-lg bg-atelier-50/90 border border-border/60 text-xs text-muted-foreground leading-relaxed">
-            <span className="font-medium text-charcoal">Styling Note: </span>
-            {stylingTip}
-          </div>
-        )}
       </div>
 
-      {/* Actions Footer */}
-      <div className="pt-4 border-t border-border/50 flex items-center justify-between gap-3">
-        <button
-          onClick={() => onBookmarkToggle?.(id)}
-          className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-charcoal transition-colors py-1"
-        >
-          <Bookmark className={cn("h-3.5 w-3.5 transition-colors", isSaved ? "fill-charcoal text-charcoal" : "")} />
-          <span>{isSaved ? "Saved" : "Save look"}</span>
-        </button>
+      {/* Garments Visual Stack & Details */}
+      <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
+        <div className="space-y-3">
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {items.map((item, idx) => (
+              <div
+                key={idx}
+                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-atelier-100/80 border border-border/70 text-[11px] text-charcoal font-medium"
+              >
+                {item.colorPrimary && (
+                  <span
+                    className="h-2 w-2 rounded-full border border-border/60 shrink-0"
+                    style={{ backgroundColor: item.colorPrimary }}
+                  />
+                )}
+                <span className="truncate max-w-[110px]">{item.name}</span>
+              </div>
+            ))}
+          </div>
 
-        <Link href={studioUrl}>
-          <Button variant="outline" size="sm" className="gap-1.5 text-xs font-medium border-border hover:border-charcoal/40 shadow-subtle">
-            <Box className="h-3.5 w-3.5 text-beige-600" />
-            <span>Virtual Studio</span>
-            <ArrowUpRight className="h-3 w-3 text-muted-foreground" />
-          </Button>
-        </Link>
+          {stylingTip && (
+            <div className="p-3 rounded-lg bg-atelier-50/90 border border-border/60 text-xs text-muted-foreground leading-relaxed">
+              <span className="font-medium text-charcoal">Styling Note: </span>
+              {stylingTip}
+            </div>
+          )}
+        </div>
+
+        {/* Actions Footer */}
+        <div className="pt-4 border-t border-border/50 flex items-center justify-between gap-3 mt-auto">
+          <button
+            onClick={() => onBookmarkToggle?.(id)}
+            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-charcoal transition-colors py-1"
+          >
+            <Bookmark className={cn("h-3.5 w-3.5 transition-colors", isSaved ? "fill-charcoal text-charcoal" : "")} />
+            <span>{isSaved ? "Saved" : "Save look"}</span>
+          </button>
+
+          <Link href={studioUrl}>
+            <Button variant="outline" size="sm" className="gap-1.5 text-xs font-medium border-border hover:border-charcoal/40 shadow-subtle">
+              <Box className="h-3.5 w-3.5 text-beige-600" />
+              <span>Virtual Studio</span>
+              <ArrowUpRight className="h-3 w-3 text-muted-foreground" />
+            </Button>
+          </Link>
+        </div>
       </div>
     </div>
   );

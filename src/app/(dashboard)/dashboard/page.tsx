@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { StatCard } from "@/components/common/StatCard";
 import { GarmentCard } from "@/components/common/GarmentCard";
 import { OutfitCard } from "@/components/common/OutfitCard";
+import { OutfitOfTheDayCard } from "@/components/common/OutfitOfTheDayCard";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { EmptyState } from "@/components/common/EmptyState";
 import { Button } from "@/components/ui/button";
@@ -102,6 +103,58 @@ export default function DashboardPage() {
     }
   };
 
+  // Derived Today's Curation from real saved outfits or wardrobe items (Essembl feature)
+  const todayOutfit = useMemo(() => {
+    if (recentOutfits.length > 0) {
+      const entry = recentOutfits[0];
+      const outfit = entry.outfit;
+      const pieces = (outfit?.items || []).map((it: any) => ({
+        id: it.wardrobeItem?.id || it.wardrobeItemId,
+        slot: it.slot,
+        item: it.wardrobeItem?.name || "Garment",
+        category: it.wardrobeItem?.category,
+        color: it.wardrobeItem?.colorPrimary || "#292624",
+        brand: it.wardrobeItem?.brand,
+        imageUrl: it.wardrobeItem?.imageUrl,
+      }));
+      return {
+        id: outfit?.id || entry.id,
+        title: outfit?.title || "Harmonized Daily Ensemble",
+        occasion: outfit?.occasion || "CASUAL_OUTING",
+        formality: outfit?.formality || "SMART_CASUAL",
+        compatibilityScore: outfit?.compatibilityScore ?? 0.95,
+        stylingTip: outfit?.stylingInstructions?.[0]?.instruction || outfit?.description,
+        pieces,
+      };
+    } else if (recentGarments.length > 0) {
+      const top = recentGarments.find((g) => g.category === "TOP") || recentGarments[0];
+      const bottom = recentGarments.find((g) => g.category === "BOTTOM" && g.id !== top?.id) || recentGarments[1];
+      const shoes = recentGarments.find((g) => g.category === "FOOTWEAR" && g.id !== top?.id && g.id !== bottom?.id) || recentGarments[2];
+      const itemsToUse = [top, bottom, shoes].filter(Boolean);
+
+      const pieces = itemsToUse.map((g, idx) => ({
+        id: g.id,
+        slot: g.category === "TOP" ? "TOP" : g.category === "BOTTOM" ? "BOTTOM" : g.category === "FOOTWEAR" ? "FOOTWEAR" : `PIECE_${idx + 1}`,
+        item: g.name,
+        category: g.category,
+        color: g.colorPrimary || "#292624",
+        brand: g.brand,
+        imageUrl: g.imageUrl,
+      }));
+
+      return {
+        id: undefined,
+        title: "Daily Wardrobe Rotation",
+        occasion: "CASUAL_OUTING",
+        formality: "SMART_CASUAL",
+        compatibilityScore: 0.94,
+        stylingTip: "Pair your essential wardrobe pieces with balanced color harmony and intentional proportions.",
+        pieces,
+      };
+    }
+    return null;
+  }, [recentOutfits, recentGarments]);
+
   return (
     <div className="space-y-10">
       {/* Welcome Editorial Section */}
@@ -156,6 +209,9 @@ export default function DashboardPage() {
         </div>
       ) : (
         <>
+          {/* Highlight: Daily Curation & Morning Ritual (Essembl reference) */}
+          <OutfitOfTheDayCard outfit={todayOutfit} totalWardrobeCount={totalItems} />
+
           {/* Wardrobe Statistics Grid */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard

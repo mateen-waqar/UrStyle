@@ -4,74 +4,71 @@
 
 @layer base {
   :root {
-    /* Warm off-white background (#FAF8F5) */
-    --background: 38 22% 97%;
-    /* Charcoal text (#1A1918) */
-    --foreground: 30 7% 10%;
+    /* Soft Luxury Light Palette */
+    --background: #F3EDE6;
+    --background-secondary: #EAE1D8;
+    --surface: #FFFFFF;
+    --surface-secondary: #F8F4EF;
+    --surface-elevated: #FFFFFF;
+    --foreground: #292725;
+    --foreground-secondary: #77716B;
+    --foreground-muted: #A49A91;
+    --accent: #A77B72;
+    --accent-secondary: #B6A18B;
+    --accent-deep: #4A3935;
+    --border: #E3D9CF;
+    --divider: #E9E0D7;
+    --input: #E3D9CF;
+    --ring: #A77B72;
 
-    /* Soft grey / warm alabaster surfaces (#FFFFFF & #F4F1EC) */
-    --card: 40 25% 99%;
-    --card-foreground: 30 7% 10%;
+    /* Semantic Radix/Tailwind mappings */
+    --card: #FFFFFF;
+    --card-foreground: #292725;
+    --popover: #FFFFFF;
+    --popover-foreground: #292725;
+    --primary: #4A3935;
+    --primary-foreground: #F3EDE6;
+    --secondary: #F8F4EF;
+    --secondary-foreground: #292725;
+    --muted: #EAE1D8;
+    --muted-foreground: #77716B;
+    --destructive: #8F3B3B;
+    --destructive-foreground: #F3EDE6;
 
-    --popover: 40 25% 99%;
-    --popover-foreground: 30 7% 10%;
-
-    /* Crisp charcoal primary action button */
-    --primary: 30 7% 12%;
-    --primary-foreground: 38 22% 97%;
-
-    /* Soft grey secondary surface (#F2EFEB) */
-    --secondary: 36 18% 93%;
-    --secondary-foreground: 30 7% 14%;
-
-    /* Muted text (#6E6961) */
-    --muted: 36 16% 91%;
-    --muted-foreground: 35 8% 44%;
-
-    /* Muted beige accents (#C8B89E / #DDD3C3) */
-    --accent: 38 28% 70%;
-    --accent-foreground: 30 7% 10%;
-
-    --destructive: 0 65% 45%;
-    --destructive-foreground: 38 22% 97%;
-
-    /* Subtle soft border (#E5E0D8) */
-    --border: 38 15% 87%;
-    --input: 38 15% 87%;
-    --ring: 30 7% 15%;
-
-    --radius: 0.5rem;
+    --radius: 0.75rem;
   }
 
   .dark {
-    /* Sophisticated dark atelier mode */
-    --background: 28 8% 8%;
-    --foreground: 38 18% 94%;
+    /* Soft Luxury Dark Palette */
+    --background: #191716;
+    --background-secondary: #211E1C;
+    --surface: #292421;
+    --surface-secondary: #302A27;
+    --surface-elevated: #38302C;
+    --foreground: #F3EDE6;
+    --foreground-secondary: #C0B4AA;
+    --foreground-muted: #93877E;
+    --accent: #C18F83;
+    --accent-secondary: #B6A18B;
+    --accent-deep: #8D6259;
+    --border: #443A35;
+    --divider: #39312D;
+    --input: #443A35;
+    --ring: #C18F83;
 
-    --card: 28 8% 10%;
-    --card-foreground: 38 18% 94%;
-
-    --popover: 28 8% 10%;
-    --popover-foreground: 38 18% 94%;
-
-    --primary: 38 18% 94%;
-    --primary-foreground: 28 8% 8%;
-
-    --secondary: 28 7% 15%;
-    --secondary-foreground: 38 18% 94%;
-
-    --muted: 28 7% 16%;
-    --muted-foreground: 35 10% 62%;
-
-    --accent: 36 20% 32%;
-    --accent-foreground: 38 18% 94%;
-
-    --destructive: 0 60% 48%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 28 6% 18%;
-    --input: 28 6% 18%;
-    --ring: 38 28% 70%;
+    /* Semantic Radix/Tailwind mappings */
+    --card: #292421;
+    --card-foreground: #F3EDE6;
+    --popover: #292421;
+    --popover-foreground: #F3EDE6;
+    --primary: #C18F83;
+    --primary-foreground: #191716;
+    --secondary: #302A27;
+    --secondary-foreground: #F3EDE6;
+    --muted: #211E1C;
+    --muted-foreground: #C0B4AA;
+    --destructive: #A34848;
+    --destructive-foreground: #F3EDE6;
   }
 }
 
@@ -80,28 +77,29 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-beige-300 selection:text-charcoal;
+    @apply bg-background text-foreground antialiased selection:bg-accent/20 selection:text-foreground;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   h1, h2, h3, .font-editorial {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 }
 
-/* Subtle, refined custom scrollbars */
+/* Elegant, refined custom scrollbars matching Soft Luxury theme */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #DDD5C9;
+  background: var(--border);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C4B9A7;
+  background: var(--accent-secondary);
 }

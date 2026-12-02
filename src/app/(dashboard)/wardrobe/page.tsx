@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Button } from "@/components/ui/button";
 import { GarmentCard } from "@/components/common/GarmentCard";
@@ -35,6 +36,23 @@ import {
 import { cn } from "@/lib/utils";
 
 export default function WardrobePage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex flex-col items-center justify-center py-24 space-y-3">
+          <RefreshCw className="h-6 w-6 animate-spin text-charcoal/60" />
+          <p className="text-xs text-muted-foreground font-mono">Loading digital wardrobe...</p>
+        </div>
+      }
+    >
+      <WardrobePageContent />
+    </Suspense>
+  );
+}
+
+function WardrobePageContent() {
+  const searchParams = useSearchParams();
+
   // State for filters
   const [activeCategory, setActiveCategory] = useState<string>("ALL");
   const [activeSubcategory, setActiveSubcategory] = useState<string>("ALL");
@@ -44,6 +62,19 @@ export default function WardrobePage() {
   const [sortBy, setSortBy] = useState<"recently_added" | "most_worn" | "brand" | "name">("recently_added");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [isFilterPanelOpen, setIsFilterPanelOpen] = useState(false);
+
+  // Auto-open modal on ?action=new and auto-filter on ?search=...
+  useEffect(() => {
+    if (searchParams.get("action") === "new") {
+      setFormMode("create");
+      setEditingItem(null);
+      setIsFormModalOpen(true);
+    }
+    const searchParam = searchParams.get("search");
+    if (searchParam) {
+      setSearchQuery(searchParam);
+    }
+  }, [searchParams]);
 
   // Data state
   const [items, setItems] = useState<any[]>([]);
@@ -212,6 +243,15 @@ export default function WardrobePage() {
     activeStyle !== "ALL" ||
     searchQuery.trim().length > 0;
 
+  // Category counts
+  const categoryCounts = React.useMemo(() => {
+    const counts: Record<string, number> = { ALL: totalCount };
+    items.forEach((item) => {
+      counts[item.category] = (counts[item.category] || 0) + 1;
+    });
+    return counts;
+  }, [items, totalCount]);
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -247,6 +287,37 @@ export default function WardrobePage() {
           </div>
         }
       />
+
+      {/* First-time User Onboarding Activation Banner */}
+      {totalCount > 0 && totalCount < 3 && !hasActiveFilters && (
+        <div className="p-4 rounded-xl border border-beige-300 bg-beige-50/80 text-charcoal flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-subtle animate-fade-in">
+          <div className="flex items-center gap-2.5">
+            <div className="h-7 w-7 rounded-lg bg-beige-200 border border-beige-300 flex items-center justify-center shrink-0">
+              <Sparkles className="h-3.5 w-3.5 text-beige-700" />
+            </div>
+            <div>
+              <p className="text-xs font-semibold tracking-tight">
+                Closet Activation: {totalCount} of 3 essentials cataloged
+              </p>
+              <p className="text-[11px] text-muted-foreground">
+                Add at least one top, one bottom, and one footwear piece to unlock deterministic outfit synthesis and 3D studio avatars.
+              </p>
+            </div>
+          </div>
+          <Button
+            size="sm"
+            onClick={() => {
+              setFormMode("create");
+              setEditingItem(null);
+              setIsFormModalOpen(true);
+            }}
+            className="text-xs h-8 bg-charcoal text-cream hover:bg-charcoal/90 shrink-0 gap-1.5"
+          >
+            <Plus className="h-3 w-3" />
+            <span>Add Next Piece</span>
+          </Button>
+        </div>
+      )}
 
       {/* Main Filter and Controls Section */}
       <div className="space-y-4">
@@ -321,33 +392,52 @@ export default function WardrobePage() {
           </div>
         </div>
 
-        {/* Primary Categories Row */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none border-t border-border/40 pt-3">
+        {/* Primary Categories Row with Count Badges */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none border-t border-border/40 pt-3">
           <button
             onClick={() => handleCategoryChange("ALL")}
             className={cn(
-              "px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-all",
+              "px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-all flex items-center gap-1.5",
               activeCategory === "ALL"
-                ? "bg-charcoal text-cream shadow-subtle"
+                ? "bg-charcoal text-cream shadow-subtle font-semibold"
                 : "bg-card text-muted-foreground hover:bg-atelier-100 hover:text-charcoal border border-border/80"
             )}
           >
-            All Categories ({totalCount})
+            <span>All Pieces</span>
+            <span
+              className={cn(
+                "px-1.5 py-0.5 rounded-full text-[10px] font-mono",
+                activeCategory === "ALL" ? "bg-white/20 text-white" : "bg-atelier-200 text-muted-foreground"
+              )}
+            >
+              {totalCount}
+            </span>
           </button>
           {WARDROBE_CATEGORIES.map((cat) => {
             const active = activeCategory === cat.id;
+            const count = categoryCounts[cat.id];
             return (
               <button
                 key={cat.id}
                 onClick={() => handleCategoryChange(cat.id)}
                 className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-all",
+                  "px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-all flex items-center gap-1.5",
                   active
-                    ? "bg-charcoal text-cream shadow-subtle"
+                    ? "bg-charcoal text-cream shadow-subtle font-semibold"
                     : "bg-card text-muted-foreground hover:bg-atelier-100 hover:text-charcoal border border-border/80"
                 )}
               >
-                {cat.label}
+                <span>{cat.label}</span>
+                {typeof count === "number" && (
+                  <span
+                    className={cn(
+                      "px-1.5 py-0.5 rounded-full text-[10px] font-mono",
+                      active ? "bg-white/20 text-white" : "bg-atelier-200 text-muted-foreground"
+                    )}
+                  >
+                    {count}
+                  </span>
+                )}
               </button>
             );
           })}

@@ -59,12 +59,12 @@ export function GarmentCard({
       )}
     >
       {/* Product Image Stage */}
-      <div className="relative aspect-[3/4] w-full bg-atelier-100/80 overflow-hidden flex items-center justify-center border-b border-border/60">
+      <div className="relative aspect-[3/4] w-full bg-gradient-to-b from-atelier-50/90 via-atelier-100/70 to-atelier-200/50 overflow-hidden flex items-center justify-center border-b border-border/60">
         {imageUrl ? (
           <img
             src={imageUrl}
             alt={name}
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           />
         ) : (
           <div className="flex flex-col items-center justify-center p-6 text-center space-y-2.5">

@@ -414,7 +414,7 @@ export default function OutfitsPage() {
               </p>
             </div>
           </div>
-          <Link href="/wardrobe" className="shrink-0">
+          <Link href="/wardrobe?action=new" className="shrink-0">
             <Button size="sm" className="bg-amber-900 text-white hover:bg-amber-950 text-xs gap-1.5">
               <Plus className="h-3.5 w-3.5" />
               <span>Add to Wardrobe</span>

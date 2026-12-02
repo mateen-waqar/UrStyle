@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useAvatarStore } from "@/stores/avatarStore";
 import { useStudioStore } from "@/stores/studioStore";
@@ -24,6 +25,7 @@ import {
   Plus,
   Compass,
   AlertCircle,
+  ArrowLeft,
   Camera,
   Sun,
   Grid as GridIcon,
@@ -243,9 +245,21 @@ function VirtualStudioContent() {
   return (
     <div className="relative h-[calc(100vh-4.5rem)] w-full overflow-hidden bg-[#121110] flex flex-col select-none">
       {/* Top Action & Viewpoint Bar */}
-      <div className="h-14 px-6 border-b border-[#2a2624] bg-[#1a1716]/95 backdrop-blur-md flex items-center justify-between z-20">
-        {/* Title & Dev Architecture Label */}
+      <div className="h-14 px-4 sm:px-6 border-b border-[#2a2624] bg-[#1a1716]/95 backdrop-blur-md flex items-center justify-between z-20">
+        {/* Title, Back to Dashboard & Dev Architecture Label */}
         <div className="flex items-center gap-3">
+          <Link href="/dashboard">
+            <Button
+              size="sm"
+              variant="ghost"
+              className="h-8 px-2.5 text-xs text-stone-300 hover:text-white hover:bg-[#282320] flex items-center gap-1.5 border border-[#38322e]"
+              title="Return to Dashboard"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Dashboard</span>
+            </Button>
+          </Link>
+
           <div className="h-8 w-8 rounded-lg bg-charcoal text-cream border border-[#3d3734] flex items-center justify-center">
             <Box className="h-4 w-4 text-beige-300" />
           </div>
@@ -254,11 +268,11 @@ function VirtualStudioContent() {
               <h1 className="font-serif text-sm font-semibold text-cream tracking-tight">
                 3D Virtual Studio
               </h1>
-              <span className="px-2 py-0.5 rounded text-[9px] font-mono tracking-wider uppercase font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              <span className="px-2 py-0.5 rounded text-[9px] font-mono tracking-wider uppercase font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 hidden sm:inline-block">
                 PBR Garment Architecture
               </span>
             </div>
-            <p className="text-[10px] text-stone-400 font-sans">
+            <p className="text-[10px] text-stone-400 font-sans hidden sm:block">
               Stylized 3D avatars & modular PBR material pipelines
             </p>
           </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Box, Plus, Search, Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { MobileNav } from "./MobileNav";
 
 export function Navbar() {
@@ -54,21 +55,24 @@ export function Navbar() {
 
           {/* Right Action Icons */}
           <div className="flex items-center gap-3">
+            {/* Theme Toggle (Light / Dark Soft Luxury) */}
+            <ThemeToggle />
+
             {/* Quick 3D Studio Launcher */}
             <Link href="/studio">
               <Button
                 variant="outline"
                 size="sm"
-                className="hidden sm:inline-flex gap-1.5 text-xs border-border hover:border-charcoal/40"
+                className="hidden sm:inline-flex gap-1.5 text-xs border-border hover:border-accent/40"
               >
-                <Box className="h-3.5 w-3.5 text-beige-600" />
+                <Box className="h-3.5 w-3.5 text-accent" />
                 <span>Virtual Studio</span>
               </Button>
             </Link>
 
             {/* Quick Add Garment CTA */}
             <Link href="/wardrobe?action=new">
-              <Button size="sm" variant="default" className="gap-1.5 text-xs bg-charcoal text-cream hover:bg-charcoal/90">
+              <Button size="sm" variant="default" className="gap-1.5 text-xs">
                 <Plus className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Add Garment</span>
                 <span className="sm:hidden">Add</span>

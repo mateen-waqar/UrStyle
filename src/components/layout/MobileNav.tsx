@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { navigationItems } from "./Sidebar";
 import { X, ChevronRight, Box, LogOut, Loader2 } from "lucide-react";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
@@ -50,12 +51,15 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
             <span className="font-serif text-lg font-medium tracking-tight">
               Navigation
             </span>
-            <button
-              onClick={onClose}
-              className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-charcoal transition-colors"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <button
+                onClick={onClose}
+                className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           {/* Links */}

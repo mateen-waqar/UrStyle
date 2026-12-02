@@ -49,8 +49,8 @@ export function AppShell({ children }: AppShellProps) {
               className={cn(
                 "flex flex-col items-center gap-1 py-1 px-3 rounded-lg text-[10px] font-medium transition-colors",
                 isActive
-                  ? "text-charcoal font-semibold"
-                  : "text-muted-foreground hover:text-charcoal"
+                  ? "text-accent-deep dark:text-accent font-semibold"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               <Icon className={cn("h-4 w-4", isActive ? "stroke-[2.2]" : "stroke-[1.5]")} />

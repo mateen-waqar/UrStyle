@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import { Header } from "@/components/layout/Header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Sliders, Check, Loader2, AlertCircle } from "lucide-react";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { Sliders, Palette, Check, Loader2, AlertCircle } from "lucide-react";
 
 export default function SettingsPage() {
   const [aesthetic, setAesthetic] = useState("QUIET_LUXURY");
@@ -103,7 +104,7 @@ export default function SettingsPage() {
             variant="default"
             onClick={handleSave}
             disabled={isSaving || isLoading}
-            className="gap-2 text-xs bg-charcoal text-cream hover:bg-charcoal/90"
+            className="gap-2 text-xs bg-accent-deep text-white hover:bg-accent-deep/90 dark:bg-accent dark:text-neutral-900 shadow-subtle"
           >
             {isSaving ? (
               <>
@@ -112,7 +113,7 @@ export default function SettingsPage() {
               </>
             ) : saveSuccess ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-300" />
+                <Check className="h-3.5 w-3.5 text-emerald-400" />
                 <span>Saved to Database</span>
               </>
             ) : (
@@ -123,7 +124,7 @@ export default function SettingsPage() {
       />
 
       {errorMessage && (
-        <div className="p-3.5 rounded-xl border border-red-200 bg-red-50 text-red-800 text-xs flex items-center gap-2">
+        <div className="p-3.5 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/20 text-red-800 dark:text-red-300 text-xs flex items-center gap-2">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{errorMessage}</span>
         </div>
@@ -131,11 +132,51 @@ export default function SettingsPage() {
 
       {isLoading ? (
         <div className="py-20 flex flex-col items-center justify-center space-y-2">
-          <Loader2 className="h-6 w-6 animate-spin text-charcoal/60" />
+          <Loader2 className="h-6 w-6 animate-spin text-accent" />
           <p className="text-xs font-mono text-muted-foreground">Loading preferences...</p>
         </div>
       ) : (
         <>
+          {/* Appearance & Theme (Soft Luxury Light & Dark Mode) */}
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-subtle space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
+              <div className="flex items-center gap-3">
+                <div className="h-8 w-8 rounded-lg bg-surface-secondary border border-border flex items-center justify-center text-accent">
+                  <Palette className="h-4 w-4" />
+                </div>
+                <div>
+                  <h3 className="font-serif text-lg font-medium text-foreground">
+                    Atelier Theme & Appearance
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Soft Luxury editorial aesthetic with warm neutrals, dusty rose accents, and eye-calming contrast.
+                  </p>
+                </div>
+              </div>
+              <ThemeToggle variant="segmented" />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="p-3.5 rounded-xl border border-border bg-surface-secondary/60 flex items-start gap-3">
+                <span className="h-3.5 w-3.5 rounded-full bg-[#F3EDE6] border border-[#E3D9CF] shrink-0 mt-0.5 shadow-sm" />
+                <div>
+                  <span className="font-medium text-foreground">Light Soft Luxury</span>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    Warm alabaster background, crisp white editorial cards, mocha text, and dusty rose highlights.
+                  </p>
+                </div>
+              </div>
+              <div className="p-3.5 rounded-xl border border-border bg-surface-secondary/60 flex items-start gap-3">
+                <span className="h-3.5 w-3.5 rounded-full bg-[#191716] border border-[#443A35] shrink-0 mt-0.5 shadow-sm" />
+                <div>
+                  <span className="font-medium text-foreground">Dark Soft Luxury</span>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    Deep espresso background, rich cocoa cards, soft cream typography, and warm glowing accents.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
           {/* Aesthetic Profile Section */}
           <div className="rounded-xl border border-border/80 bg-card p-6 shadow-subtle space-y-6">
             <div className="flex items-center gap-2.5 pb-4 border-b border-border/50">
@@ -153,14 +194,14 @@ export default function SettingsPage() {
                   onClick={() => setAesthetic(item.key)}
                   className={`p-4 rounded-xl border text-left transition-all ${
                     aesthetic === item.key
-                      ? "border-charcoal bg-atelier-200/90 shadow-subtle"
-                      : "border-border/80 bg-atelier-100/40 hover:border-charcoal/30 hover:bg-atelier-100"
+                      ? "border-accent bg-accent/10 shadow-subtle text-foreground"
+                      : "border-border bg-card/60 hover:border-border/80 hover:bg-surface-secondary text-foreground"
                   }`}
                 >
                   <div className="flex items-center justify-between pb-1">
                     <span className="text-xs font-medium text-foreground">{item.label}</span>
                     {aesthetic === item.key && (
-                      <span className="h-2 w-2 rounded-full bg-charcoal" />
+                      <span className="h-2 w-2 rounded-full bg-accent" />
                     )}
                   </div>
                   <p className="text-[11px] text-muted-foreground leading-relaxed">
@@ -172,7 +213,7 @@ export default function SettingsPage() {
           </div>
 
           {/* Fit Preferences */}
-          <div className="rounded-xl border border-border/80 bg-card p-6 shadow-subtle space-y-4">
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-subtle space-y-4">
             <h4 className="font-serif text-base font-medium text-foreground">
               Preferred Silhouette Fit
             </h4>
@@ -184,8 +225,8 @@ export default function SettingsPage() {
                   onClick={() => setFitPreference(fit)}
                   className={`py-2 px-3 rounded-lg border text-xs font-medium tracking-wide transition-all ${
                     fitPreference === fit
-                      ? "border-charcoal bg-charcoal text-white"
-                      : "border-border/80 bg-atelier-100/60 text-muted-foreground hover:bg-atelier-200 hover:text-charcoal"
+                      ? "border-accent-deep bg-accent-deep text-white dark:border-accent dark:bg-accent dark:text-neutral-900 shadow-subtle"
+                      : "border-border bg-surface-secondary/70 text-muted-foreground hover:bg-surface-secondary hover:text-foreground"
                   }`}
                 >
                   {fit.toLowerCase()}
@@ -195,7 +236,7 @@ export default function SettingsPage() {
           </div>
 
           {/* User Information */}
-          <div className="rounded-xl border border-border/80 bg-card p-6 shadow-subtle space-y-4">
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-subtle space-y-4">
             <h4 className="font-serif text-base font-medium text-foreground">
               Profile Information
             </h4>
@@ -206,7 +247,7 @@ export default function SettingsPage() {
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="e.g. Julian Laurent"
-                  className="border-border bg-card text-xs"
+                  className="border-border bg-card text-xs focus-visible:ring-accent"
                 />
               </div>
               <div className="space-y-1.5">
@@ -214,7 +255,7 @@ export default function SettingsPage() {
                 <Input
                   value={email}
                   disabled
-                  className="border-border bg-atelier-100/60 text-xs text-muted-foreground"
+                  className="border-border bg-surface-secondary/70 text-xs text-muted-foreground"
                 />
               </div>
               <div className="space-y-1.5">
@@ -223,7 +264,7 @@ export default function SettingsPage() {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="e.g. Geneva, Paris, Tokyo"
-                  className="border-border bg-card text-xs"
+                  className="border-border bg-card text-xs focus-visible:ring-accent"
                 />
               </div>
               <div className="space-y-1.5">
@@ -232,7 +273,7 @@ export default function SettingsPage() {
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
                   placeholder="e.g. Switzerland"
-                  className="border-border bg-card text-xs"
+                  className="border-border bg-card text-xs focus-visible:ring-accent"
                 />
               </div>
               <div className="space-y-1.5">
@@ -242,7 +283,7 @@ export default function SettingsPage() {
                   value={heightCm}
                   onChange={(e) => setHeightCm(e.target.value === "" ? "" : Number(e.target.value))}
                   placeholder="e.g. 180"
-                  className="border-border bg-card text-xs"
+                  className="border-border bg-card text-xs focus-visible:ring-accent"
                 />
               </div>
             </div>

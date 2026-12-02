@@ -8,19 +8,19 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-charcoal/20 bg-charcoal text-white",
+          "border-primary/20 bg-primary text-primary-foreground",
         secondary:
-          "border-border bg-atelier-200 text-charcoal",
+          "border-border bg-secondary text-foreground",
         outline:
-          "border-border text-muted-foreground bg-transparent",
+          "border-border text-foreground-secondary bg-transparent",
         beige:
-          "border-beige-300 bg-beige-100 text-charcoal",
+          "border-accent-secondary/40 bg-accent-secondary/15 text-foreground",
         charcoal:
-          "border-charcoal bg-charcoal text-white",
+          "border-primary/30 bg-primary text-primary-foreground",
         muted:
-          "border-transparent bg-atelier-200/80 text-muted-foreground",
+          "border-transparent bg-secondary text-foreground-muted",
         success:
-          "border-emerald-200 bg-emerald-50 text-emerald-800",
+          "border-emerald-300/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
       },
     },
     defaultVariants: {
