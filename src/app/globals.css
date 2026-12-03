@@ -4,71 +4,71 @@
 
 @layer base {
   :root {
-    /* Soft Luxury Light Palette */
-    --background: #F3EDE6;
-    --background-secondary: #EAE1D8;
-    --surface: #FFFFFF;
-    --surface-secondary: #F8F4EF;
-    --surface-elevated: #FFFFFF;
-    --foreground: #292725;
-    --foreground-secondary: #77716B;
-    --foreground-muted: #A49A91;
-    --accent: #A77B72;
-    --accent-secondary: #B6A18B;
-    --accent-deep: #4A3935;
-    --border: #E3D9CF;
-    --divider: #E9E0D7;
-    --input: #E3D9CF;
-    --ring: #A77B72;
+    /* Soft Luxury Light Palette (RGB channels for Tailwind opacity support) */
+    --background: 243 237 230;          /* #F3EDE6 */
+    --background-secondary: 234 225 216;/* #EAE1D8 */
+    --surface: 255 255 255;             /* #FFFFFF */
+    --surface-secondary: 248 244 239;   /* #F8F4EF */
+    --surface-elevated: 255 255 255;    /* #FFFFFF */
+    --foreground: 41 39 37;             /* #292725 */
+    --foreground-secondary: 119 113 107;/* #77716B */
+    --foreground-muted: 164 154 145;    /* #A49A91 */
+    --accent: 167 123 114;              /* #A77B72 */
+    --accent-secondary: 182 161 139;    /* #B6A18B */
+    --accent-deep: 74 57 53;            /* #4A3935 */
+    --border: 227 217 207;              /* #E3D9CF */
+    --divider: 233 224 215;             /* #E9E0D7 */
+    --input: 227 217 207;               /* #E3D9CF */
+    --ring: 167 123 114;                /* #A77B72 */
 
     /* Semantic Radix/Tailwind mappings */
-    --card: #FFFFFF;
-    --card-foreground: #292725;
-    --popover: #FFFFFF;
-    --popover-foreground: #292725;
-    --primary: #4A3935;
-    --primary-foreground: #F3EDE6;
-    --secondary: #F8F4EF;
-    --secondary-foreground: #292725;
-    --muted: #EAE1D8;
-    --muted-foreground: #77716B;
-    --destructive: #8F3B3B;
-    --destructive-foreground: #F3EDE6;
+    --card: 255 255 255;                /* #FFFFFF */
+    --card-foreground: 41 39 37;        /* #292725 */
+    --popover: 255 255 255;             /* #FFFFFF */
+    --popover-foreground: 41 39 37;     /* #292725 */
+    --primary: 74 57 53;                /* #4A3935 */
+    --primary-foreground: 243 237 230;  /* #F3EDE6 */
+    --secondary: 248 244 239;           /* #F8F4EF */
+    --secondary-foreground: 41 39 37;   /* #292725 */
+    --muted: 234 225 216;               /* #EAE1D8 */
+    --muted-foreground: 119 113 107;    /* #77716B */
+    --destructive: 143 59 59;           /* #8F3B3B */
+    --destructive-foreground: 243 237 230; /* #F3EDE6 */
 
     --radius: 0.75rem;
   }
 
   .dark {
-    /* Soft Luxury Dark Palette */
-    --background: #191716;
-    --background-secondary: #211E1C;
-    --surface: #292421;
-    --surface-secondary: #302A27;
-    --surface-elevated: #38302C;
-    --foreground: #F3EDE6;
-    --foreground-secondary: #C0B4AA;
-    --foreground-muted: #93877E;
-    --accent: #C18F83;
-    --accent-secondary: #B6A18B;
-    --accent-deep: #8D6259;
-    --border: #443A35;
-    --divider: #39312D;
-    --input: #443A35;
-    --ring: #C18F83;
+    /* Soft Luxury Dark Palette (RGB channels for Tailwind opacity support) */
+    --background: 25 23 22;             /* #191716 */
+    --background-secondary: 33 30 28;   /* #211E1C */
+    --surface: 41 36 33;                /* #292421 */
+    --surface-secondary: 48 42 39;      /* #302A27 */
+    --surface-elevated: 56 48 44;       /* #38302C */
+    --foreground: 243 237 230;          /* #F3EDE6 */
+    --foreground-secondary: 192 180 170;/* #C0B4AA */
+    --foreground-muted: 147 135 126;    /* #93877E */
+    --accent: 193 143 131;              /* #C18F83 */
+    --accent-secondary: 182 161 139;    /* #B6A18B */
+    --accent-deep: 141 98 89;           /* #8D6259 */
+    --border: 68 58 53;                 /* #443A35 */
+    --divider: 57 49 45;                /* #39312D */
+    --input: 68 58 53;                  /* #443A35 */
+    --ring: 193 143 131;                /* #C18F83 */
 
     /* Semantic Radix/Tailwind mappings */
-    --card: #292421;
-    --card-foreground: #F3EDE6;
-    --popover: #292421;
-    --popover-foreground: #F3EDE6;
-    --primary: #C18F83;
-    --primary-foreground: #191716;
-    --secondary: #302A27;
-    --secondary-foreground: #F3EDE6;
-    --muted: #211E1C;
-    --muted-foreground: #C0B4AA;
-    --destructive: #A34848;
-    --destructive-foreground: #F3EDE6;
+    --card: 41 36 33;                   /* #292421 */
+    --card-foreground: 243 237 230;     /* #F3EDE6 */
+    --popover: 41 36 33;                /* #292421 */
+    --popover-foreground: 243 237 230;  /* #F3EDE6 */
+    --primary: 193 143 131;             /* #C18F83 */
+    --primary-foreground: 25 23 22;     /* #191716 */
+    --secondary: 48 42 39;              /* #302A27 */
+    --secondary-foreground: 243 237 230;/* #F3EDE6 */
+    --muted: 33 30 28;                  /* #211E1C */
+    --muted-foreground: 192 180 170;    /* #C0B4AA */
+    --destructive: 163 72 72;           /* #A34848 */
+    --destructive-foreground: 243 237 230; /* #F3EDE6 */
   }
 }
 
@@ -97,9 +97,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: rgb(var(--border));
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-secondary);
+  background: rgb(var(--accent-secondary));
 }

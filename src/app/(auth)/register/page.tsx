@@ -14,6 +14,7 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [confirmationMsg, setConfirmationMsg] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
@@ -21,6 +22,7 @@ export default function RegisterPage() {
     e.preventDefault();
     setIsLoading(true);
     setErrorMsg(null);
+    setConfirmationMsg(null);
 
     if (password.length < 8) {
       setErrorMsg("Password must be at least 8 characters in length.");
@@ -46,8 +48,16 @@ export default function RegisterPage() {
         return;
       }
 
-      if (data.user) {
-        // Automatically save initial Step 1 data if user is authenticated immediately
+      if (data.user && !data.session) {
+        setConfirmationMsg(
+          `Account created for ${email.trim()}. Please check your inbox and confirm your email address before signing in.`
+        );
+        setIsLoading(false);
+        return;
+      }
+
+      if (data.user && data.session) {
+        // Automatically save initial Step 1 data when user has an active session
         try {
           await fetch("/api/onboarding", {
             method: "POST",
@@ -95,6 +105,18 @@ export default function RegisterPage() {
             <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-xs text-destructive flex items-start gap-2">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
+            </div>
+          )}
+
+          {confirmationMsg && (
+            <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700 dark:text-emerald-300 flex items-start gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <p>{confirmationMsg}</p>
+                <Link href="/login" className="inline-block font-semibold underline">
+                  Go to Sign In
+                </Link>
+              </div>
             </div>
           )}
 
